@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>殿内陈设 · 圆明园图证共研</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203b34;background:#f8f6ee;font:15px/1.7 system-ui,"PingFang SC",sans-serif}button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;touch-action:manipulation}button:hover,a:hover{color:#bd793d}:focus-visible{outline:3px solid #c7955e;outline-offset:-3px}header,nav,.row,.top,.foot{display:flex;justify-content:space-between;align-items:center}header{padding:0 4vw;height:70px;color:#f8f4df;background:#0d302d;border-bottom:1px solid #ccb58266;font-size:14px}.brand,h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.06em;margin:0}.brand{display:flex;gap:15px;align-items:center;font-weight:600;font-size:21px}.brand svg{width:40px;height:40px;stroke:#e5bf87;fill:none;stroke-width:1.5}.brand span{font:14px system-ui;color:#e4c890;border-left:1px solid #ecd3a67f;padding-left:15px}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,33vw,520px)}.stage,aside{height:clamp(530px,calc(100svh - 266px),1020px)}.stage{position:relative;color:white;background:radial-gradient(ellipse at 49% 43%,#526f62,#254940 48%,#122e2c 94%);overflow:hidden}#frame{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}canvas{width:100%;height:100%;display:block}#frame:active{cursor:grabbing}.top{position:absolute;top:21px;left:24px;right:24px;color:#e7e5d4;font-size:13px;letter-spacing:.06em;pointer-events:none}.top i{display:inline-block;border-radius:50%;width:7px;height:7px;background:#ebc385;margin-right:10px}.top b{font-size:17px;font-weight:500;color:white}.tools{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;border-radius:28px;border:1px solid #e8e2c554;align-items:center;padding:2px 7px;background:#0c2926eb;white-space:nowrap}.tools button{width:45px;height:42px;font-size:21px}.tools button:last-child{width:auto;font-size:14px;padding:0 13px;border-left:1px solid #fff4;height:24px}.stage button:hover,header a:hover{color:#fad293}.arrow{position:absolute;top:50%;transform:translateY(-50%);height:58px;width:44px;border-radius:5px;background:#122f2b57;font:32px/1 system-ui}#prev{left:9px}#next{right:9px}
+aside{padding:clamp(22px,2.45vw,46px);overflow:auto;scrollbar-width:thin}#place{font-weight:600;color:#265d52}.row{font-size:13px}#code{font:13px monospace;color:#566558;padding:4px 7px;border:1px solid #acb3a8;border-radius:4px}h1{font-size:clamp(28px,2.6vw,42px);margin:12px 0 5px;line-height:1.4}#period{font-size:14px;color:#827361}.checkline{margin:18px 0 15px;border-bottom:1px solid #d7d4c6;padding-bottom:14px}.pending{padding:4px 9px;color:#944934;background:#f1e7d7;border-radius:4px}#source{text-decoration:underline;text-underline-offset:5px}p{margin:0 0 13px}aside b,summary{font-size:13px;color:#865e3e;letter-spacing:.06em}details{font-size:13px;line-height:1.7;border-top:1px solid #d5d2c3;padding:12px 0 14px;color:#475d52}summary{cursor:pointer;color:#4a6357}details p{margin-top:9px}#join{display:flex;justify-content:space-between;background:#143f37;color:white;border-radius:4px;padding:12px 17px}#join:hover{background:#245b4e}footer{padding:14px 3vw 18px;background:#eeede5;border-top:1px solid #d7d4c6}.foot{margin-bottom:8px}h2{font-size:18px}nav{gap:5px}nav button{font-size:13px;padding:6px 11px;color:#53665c;border-radius:5px}nav [aria-pressed=true]{background:#d6dfd4;color:#123a32;font-weight:600}#strip{display:flex;overflow-x:auto;gap:11px;scrollbar-width:thin;scrollbar-color:#acb9ab transparent;padding:4px 4px 8px}#strip a{flex:0 0 129px;font-size:13px;text-align:center;white-space:nowrap}#strip img{border-radius:5px;width:100%;height:75px;object-fit:cover;display:block;margin-bottom:6px;background:#254940}#strip [aria-current=true]{color:#844c24;font-weight:600}#strip [aria-current=true] img{outline:3px solid #a06938;outline-offset:1px}
+@media(max-width:800px){header{height:58px;padding:0 14px;font-size:13px}.brand{font-size:16px;gap:9px}.brand span{font-size:12px;padding-left:9px}.brand svg{width:28px;height:28px}main{display:block}.stage{height:clamp(320px,46svh,500px)}.top{left:15px;right:15px;top:11px;font-size:12px}.tools{bottom:12px}.tools button{height:35px;width:39px}.arrow{width:30px;height:46px;font-size:24px}#prev{left:1px}#next{right:1px}aside{height:auto;padding:18px;font-size:14px}h1{font-size:27px;margin:6px 0}.checkline{margin:12px 0}#strip a{flex-basis:109px;font-size:12px}#strip img{height:66px}nav button{padding:7px;font-size:12px}h2{font-size:16px}}
+@media(max-width:375px){.brand span{display:none}}
+@media(min-width:801px) and (max-height:870px){aside{padding:19px 24px;font-size:14px;line-height:1.55}aside h1{margin:7px 0 4px}aside p{margin-bottom:9px}aside .checkline{margin:13px 0 11px;padding-bottom:11px}details{padding:8px 0 10px}#join{padding:10px 14px}}
+@media(min-width:801px){aside{display:flex;flex-direction:column}#join{margin-top:auto}}
+#strip{position:relative}.arrow{touch-action:manipulation}
+.returnRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.returnRow #join,.returnRow #enterHall{display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:1.5;padding:10px 14px;white-space:nowrap;border:1px solid #174b40;border-radius:5px;font-weight:500;font-size:14px;margin:0}
+.returnRow #enterHall{background:#143f37;color:#fff}
+.returnRow #join{background:transparent;color:#143f37}
+.returnRow #enterHall:hover{background:#235b4c}
+.returnRow #join:hover{background:#e5ebdf}
+#placement{font-size:13px;color:#775936}
+#comparison:not([hidden]){display:flex;flex-wrap:wrap;gap:5px 17px;margin:0 0 13px;font-size:13px;color:#245447}
+#comparison a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:375px){.returnRow #join,.returnRow #enterHall{padding:9px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19"/><path d="M5 17q10-1 14-8h4q4 7 14 8M8 18h26M11 20v10m5-10v10m10-10v10m5-10v10M8 30h26M11 33h20M18 11h6M20 8h2"/></svg>圆明园图证共研<span>殿内陈设</span></div><a href="../feedback/index.html">← 共研任务</a></header>
+<main><section class="stage" aria-label="器物三维展台">
+<div id="frame" tabindex="0" aria-label="拖动旋转，滚轮或双指缩放，左右方向键切换展品"></div>
+<div class="top"><span><i></i>临时陈列　·　拖动旋转</span><span><b id="now">01</b> / 18</span></div>
+<button id="prev" class="arrow" aria-label="上一件">‹</button><button id="next" class="arrow" aria-label="下一件">›</button>
+<div class="tools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset" aria-label="重置视角">↺</button><button id="compare">核实对读 ↘</button></div>
+</section><aside aria-live="polite"><div class="row"><span id="place"></span><span id="code"></span></div>
+<h1 id="title">殿内陈设</h1><div id="period"></div>
+<div class="row checkline"><span class="pending">未核实具体位置</span><a id="source" target="_blank" rel="noopener noreferrer">查阅出处 ↗</a></div>
+<div class="returnRow"><a id="enterHall">回殿内看 <span>→</span></a><a id="join">参与核实 <span>→</span></a></div>
+<b>史料所记</b><p id="basis"></p><b>临时陈设</b><p id="why"></p><p id="placement" hidden></p><div id="comparison" hidden></div><b>仍待核实</b><p id="need"></p>
+<details id="check"><summary>模型数据与资料来源</summary><div id="measurement"></div><p id="credit"></p><p><a href="../park/credits.txt" target="_blank" rel="noopener noreferrer">素材来源与许可 ↗</a>　<a href="./three-license.txt" target="_blank" rel="noopener noreferrer">three.js 许可 ↗</a></p></details>
+</aside></main>
+<footer><div class="foot"><h2>陈设目录</h2><nav aria-label="宫殿筛选"><button data-hall="all" aria-pressed="true">全部 18</button><button data-hall="main" aria-pressed="false">正大光明</button><button data-hall="feng" aria-pressed="false">奉三无私</button></nav></div><div id="strip"></div></footer>
+<noscript>查看器物需要启用 JavaScript。<a href="../park/index.html">返回漫游</a></noscript>
+<script src="./gallery.js?v=29" defer></script>
+</body></html>

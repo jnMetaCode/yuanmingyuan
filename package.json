@@ -1,0 +1,12 @@
+{
+  "name": "yuanmingyuan-v39",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build25.mjs"
+  },
+  "dependencies": {
+    "three": "0.164.1",
+    "esbuild": "0.28.1"
+  }
+}

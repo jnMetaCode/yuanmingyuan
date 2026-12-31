@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3e9;color:#163f36;font:16px/1.6 system-ui,sans-serif}
+#guide39{max-width:1160px;padding:0 clamp(15px,4vw,54px) 36px;margin:auto;--ink:#154539;--rule:#cfc6ac;--red:#9e3822;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+#guide39 [hidden]{display:none}
+#guide39 :is(h1,h2,h3,p){margin:0}
+#guide39 :is(h1,h2,h3,.seal){font-family:var(--song)}
+#guide39 :is(button,a){cursor:pointer;color:inherit;font:inherit;border:1px solid var(--rule);padding:8px 14px;border-radius:7px;background:none;text-decoration:none;min-height:44px}
+#guide39 :is(button,a):hover{background:#e9e4d2}
+#guide39 :is(a,button):focus-visible{outline:3px solid #b8612e;outline-offset:3px}
+#guide39 :is(header,header div,.top,.pager,.directory>div,.actions){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#guide39 header{padding:23px 0;border-bottom:1px solid var(--rule);margin-bottom:26px}
+#guide39 .seal{background:var(--red);border:3px double #fff6e1;color:#fff6e1;border-radius:6px;font-size:28px;line-height:38px;width:44px;text-align:center;transform:rotate(-3deg)}
+#guide39 h1{font-size:25px;line-height:1.35;letter-spacing:.07em}
+#guide39 small{display:inline-block;font:14px system-ui;color:#635a42;margin-left:12px}
+#guide39 #stage{display:grid;grid-template-columns:1.2fr 1fr;background:#fffcf4;border:1px solid var(--rule);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #5c462310}
+#guide39 .frame{background:#113930;color:#faf3d8;display:flex;flex-direction:column}
+#guide39 .plate{position:relative;flex:auto;min-height:260px;background:#0e322b}
+#guide39 #image{display:block;width:100%;height:100%;position:absolute;object-fit:contain}
+#guide39 .plate span{position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:4px;background:#0a211fcb;color:white;font-size:12px}
+#guide39 .pager{padding:4px 12px;font-size:14px}
+#guide39 .pager button{border:0;padding:6px 8px}
+#guide39 .pager button:hover{background:#235247}
+#guide39 #number{font:17px Georgia;letter-spacing:.12em;color:#e6cb90}
+#guide39 .study{display:flex;flex-direction:column;padding:clamp(18px,2.8vw,32px);gap:16px}
+#guide39 .top h2{font-size:clamp(26px,3vw,38px);letter-spacing:.07em;line-height:1.2}
+#guide39 #swap{font-size:14px;padding:6px 10px}
+#guide39 #topic{color:var(--red);font-size:14px;letter-spacing:.04em}
+#guide39 h3{font-size:21px;line-height:1.5;margin:6px 0}
+#guide39 p{color:#505e53;font-size:15px}
+#guide39 .actions{justify-content:start;margin-top:auto;flex-wrap:wrap}
+#guide39 #write{background:var(--ink);color:white;border-color:var(--ink);padding-inline:22px}
+#guide39 #write:hover{background:#296151}
+#guide39 .directory>div{margin:24px 0 12px}
+#guide39 .directory h2{font-size:21px}
+#guide39 #progress,#guide39 footer{font-size:14px;color:#536256}
+#guide39 #list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+#guide39 #list button{padding:0 0 6px;overflow:hidden;background:#fffdf5;position:relative;font-size:15px}
+#guide39 #list img{width:100%;display:block;aspect-ratio:480/248;margin-bottom:6px}
+#guide39 #list button:hover{border-color:var(--ink)}
+#guide39 #list [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#guide39 #list b{position:absolute;top:4px;right:4px;padding:0 6px;background:var(--red);color:white;font-size:12px;border-radius:3px}
+#guide39 footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:15px}
+@media(max-width:880px){
+ #guide39 #list{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #guide39 #stage{grid-template-columns:1fr 1fr}
+ #guide39 small{display:block;margin-left:0}
+}
+@media(max-width:720px){
+ #guide39 #stage{grid-template-columns:1fr}
+ #guide39 header{margin-bottom:14px;padding:14px 0}
+ #guide39 h1{font-size:19px}
+ #guide39 small,#guide39 #notes{font-size:13px}
+ #guide39 #notes{padding:6px 9px}
+ #guide39 .study{gap:11px;padding:15px}
+ #guide39 .plate{min-height:0;aspect-ratio:480/248}
+ #guide39 h3{font-size:19px}
+ #guide39 #list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #guide39 #list button{font-size:14px}
+ #guide39 .pager{padding-block:0}
+}
+@media(max-width:380px){
+ #guide39 .seal{display:none}
+ #guide39 #list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #guide39 :is(button,a){padding-inline:9px}
+}

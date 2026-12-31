@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共研图录 · 重返圆明园</title>
+<link href="style.css" rel="stylesheet">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header><div><b><i>園</i>重返圆明园</b><small>共研图录　／　本机预览</small></div></header>
+<main>
+<nav aria-label="共研">
+<button data-go="write">提交资料</button><button data-go="mine">查进度</button>
+<button data-go="browse">找任务</button><button data-go="share">看资料</button><button data-go="leads">提问题</button><button data-go="honors">贡献榜</button>
+</nav>
+<output id="notice" role="status"></output>
+<section id="honors" hidden>
+<small>重返圆明园　／　共研致谢</small>
+<h1>贡献榜</h1>
+<p>按审核通过且自愿上榜的任务数排序。同一任务只计一次，同分并列。展示前 20 位。</p>
+<details id="rankLink">
+<summary>合并多台设备的贡献 <span>选填</span></summary>
+<p>在每台设备上验证同一个邮箱。只合并本浏览器过去和今后获准上榜的任务，不共享原稿、联系方式或撤回权限。合并后使用最近提交且获准展示的昵称。请勿在公用电脑上绑定。</p>
+<form id="mailForm" autocomplete="off" hidden>
+<label>验证邮箱<input id="rankEmail" type="email" required maxlength="254" placeholder="输入你自己的邮箱" autocomplete="off"></label>
+<button class="primary" id="rankSend" type="submit">获取验证码</button>
+<div id="codeStep" hidden>
+<label>邮箱验证码<input id="rankCode" aria-describedby="rankNotice" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="填写 6 位数字"></label>
+<button class="primary" type="submit" id="rankVerify">验证并合并贡献</button>
+<button type="button" id="rankResend">重新发送</button>
+<button type="button" id="rankAgain">更换邮箱</button>
+</div>
+</form>
+<output id="rankNotice" role="status"></output>
+<button type="button" id="rankUnlink" hidden>解除本机绑定</button>
+</details>
+<div class="board"><div class="boardRow"><span>名次</span><span>公开昵称</span><span>任务数</span></div>
+<div id="rankRows" aria-live="polite"></div></div>
+<p>默认按浏览器统计。投稿时填写的联系方式不会自动绑定。可在原浏览器的“查进度”中取消单条上榜。</p>
+</section>
+<section id="catalog" hidden>
+<h1 id="headline">核实清单</h1>
+<p id="intro"></p>
+<div class="search">
+<select id="filter" aria-label="按景点筛选"><option value="">全部景点</option></select>
+<input type="search" id="query" maxlength="120" aria-label="搜索" placeholder="搜索构件、编号或摘要">
+</div>
+<div class="row"><span id="total"></span><div><button id="export" hidden>导出清单</button> <button id="reload">刷新</button></div></div>
+<div id="list" class="cards"></div>
+<div id="paging"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</section>
+<section id="write" hidden>
+<h1>提交资料</h1>
+<p>无需注册。可只写文字，提交后凭回执查进度。</p>
+<aside id="recovery" hidden>
+<strong>上次提交尚未确认</strong>
+<p id="pendingTask"></p>
+<p id="pendingState" role="status">先查询是否收到，避免重复提交。查询不会再次上传。</p>
+<button id="checkPending">查询上次提交</button> <button id="forgetPending">清除查询记录</button>
+</aside>
+<aside id="draft" hidden>
+<strong>本标签页的文字草稿</strong>
+<p id="draftTask"></p>
+<button id="restoreDraft">恢复草稿</button> <button id="removeDraft">删除草稿</button>
+</aside>
+<form id="send" autocomplete="off">
+<div class="search"><label>景点<select id="scene" required></select></label>
+<label>相关位置或问题<select id="task" required></select></label></div>
+<div id="link" hidden><span></span><button type="button" id="cancel">取消关联</button></div>
+<label class="drop" id="drop">
+<input id="file" type="file" accept="image/png,image/jpeg,application/pdf" aria-label="选择照片或 PDF" aria-describedby="fileTips">
+<strong id="fileAction">选择照片或 PDF</strong>
+<small id="fileTips"><span id="attachmentTitle">附件选填</span> · 1 个 JPG、PNG 或 PDF，最多 12 MB</small>
+</label>
+<div id="fileInfo" hidden><span id="fileSize" role="status"></span><button type="button" id="removeFile">移除附件</button></div>
+<label>你的发现<textarea id="body" required minlength="8" maxlength="700" rows="2" placeholder="例如，照片上可见台阶边缘的纹饰。至少 8 字"></textarea></label>
+<label><span id="sourceHint">出处（选填）</span><input id="source" maxlength="350" placeholder="本人拍摄，或书名、年代、页码等"></label>
+<details id="person">
+<summary>姓名和联系方式（选填）<span id="personHint">可匿名</span></summary>
+<small>仅本人和审核人可见，便于核实资料。不填也能提交。</small>
+<label>姓名或昵称<input id="privateName" maxlength="40" autocomplete="off" placeholder="留空即匿名"></label>
+<label>邮箱或手机号<input id="contact" aria-describedby="personError" maxlength="254" autocomplete="off" placeholder="留一种联系方式即可"></label>
+<label class="tick"><input type="checkbox" id="joinRank">我愿意用公开昵称参加贡献榜</label>
+<div id="rankChoice" hidden>
+<label>公开昵称<input id="nickname" aria-describedby="personError" maxlength="16" disabled placeholder="另起昵称，限汉字或英文字母"></label>
+<small>审核同意后，仅展示昵称和通过的任务数。不公布联系方式，也不代表同意公开资料。可在贡献榜合并多台设备的计数。用原浏览器可取消上榜。</small>
+</div>
+<output id="personError" role="alert"></output>
+</details>
+<label class="tick"><input id="ok" type="checkbox" required>我有权提交，同意保存并供审核人核对。</label>
+<small class="privacy">原件和说明仅本人和审核人可见。请勿在原件或正文中留联系方式。</small>
+<label class="tick"><input id="allow" type="checkbox">另写一段摘要，允许审核后公开（选填）</label>
+<div id="optional" hidden>
+<label>公开摘要<textarea id="excerpt" minlength="8" maxlength="200" placeholder="只写可公开的发现和出处，不含个人信息，8 至 200 字"></textarea></label>
+<label class="tick" id="imageOption" hidden><input id="picture" type="checkbox">同时允许公开此图的缩略图，供他人查阅</label>
+</div>
+<button class="primary" id="submit" disabled>提交审核</button>
+<div id="transfer" hidden><progress id="meter" max="100" aria-label="提交进度"></progress><span id="phase" role="status"></span></div>
+<div class="draftAction"><button type="button" id="saveDraft">暂存文字</button><small>仅存文字，不含联系资料、附件或授权。</small></div>
+<p id="draftState" role="status"></p>
+</form>
+<div id="evidence"></div>
+<details id="handoff">
+<summary>已有文字记录？点此导入</summary>
+<p>选择本人导出的单条 TXT 或单条草稿 JSON。只填入任务、发现与出处。文件不随投稿发送，授权需重新确认。</p>
+<input id="noteFile" type="file" accept=".txt,.json" aria-label="读入本人单条记录">
+<p id="noteState" role="status"></p>
+</details>
+<p>目录没收录？<button id="newLead">自拟核实问题</button> 仅收文字。</p>
+<details><summary>附件要求与撤回说明</summary><p>静态图片限 2000 万像素。PDF 限 200 页，不含加密、脚本、表单或附件。撤回后保留操作时间、类型和匿名标识，用于追溯和限额。</p></details>
+</section>
+<section id="mine" hidden>
+<div id="receiptBox" hidden>
+<h2 id="receiptTitle">已收到材料</h2>
+<p id="receiptTask"></p>
+<label>本次回执码<input id="receipt" readonly autocomplete="off" spellcheck="false"></label>
+<button id="copyCode" type="button">复制回执码</button> <button id="saveCode" type="button">保存回执</button>
+<p id="copyState" role="status"></p>
+<small>请妥善保存。换浏览器后凭码只能查进度。离开本页后不再显示完整回执码。</small>
+</div>
+<form id="track" autocomplete="off">
+<h2>用回执码查进度</h2>
+<div class="lookup"><input id="code" aria-label="回执码" maxlength="64" required placeholder="粘贴回执码" autocapitalize="off" spellcheck="false"><button type="submit">查询</button></div>
+<div id="status" role="status"></div>
+</form>
+<div class="row"><h1 id="mineTitle">我的记录</h1><button id="refresh">刷新</button></div>
+<p>本浏览器保留的记录可以补证或撤回。清除或禁用 Cookie 后，请使用回执码查询。编号无法代替回执码。</p>
+<div id="manage" hidden><span id="role"></span><button id="leadStaff" hidden>审核自拟线索</button><button id="leave">退出管理</button></div>
+<div class="search"><select id="state" aria-label="审核状态"><option value="">全部状态</option><option>待核对</option><option>需补证</option><option>可作参考</option><option>不采纳</option></select>
+<input id="find" maxlength="120" type="search" aria-label="查询记录" placeholder="按编号、景点或任务查找"></div>
+<small id="count"></small><div id="records"></div>
+<div id="minePages" hidden><button id="older">上一页</button><span id="minePage"></span><button id="newer">下一页</button></div>
+<details id="staff" hidden><summary>本机审核与建模登记</summary>
+<p>审核人与建模人员须使用不同浏览器身份和各自的口令。请勿直接打开来源不明的原件。</p>
+<label>审核或建模口令<input type="password" autocomplete="off" id="key"></label>
+<button id="enter">进入管理</button></details>
+</section>
+<section id="leadPanel" hidden>
+<h2 id="leadHeading">自拟核实问题</h2>
+<p>仅供作者与审核人核对，不公开，也不自动增加目录任务。马、猪、兔首暂停收集。请勿填写个人信息和敏感位置。</p>
+<form id="leadForm" autocomplete="off">
+<label>读入本人单条自拟记录 · 可选<input id="leadPick" type="file" accept=".txt,.json"></label>
+<label>想核实什么？<input id="lead-topic" required maxlength="80" placeholder="例如，图中小桥是否另有旧称？"></label>
+<label>地点或构件 · 可选<input id="lead-place" maxlength="60" placeholder="可以填目录外的名称"></label>
+<label>观察与疑问<textarea id="lead-body" required maxlength="1500"></textarea></label>
+<label>出处 · 可选<input id="lead-source" maxlength="240"></label>
+<label class="tick"><input id="leadOK" type="checkbox" required>我有权提交这些文字，同意保存并供内部核对。</label>
+<p>在此页查看、补证或撤回。自拟线索没有跨设备回执，清除 Cookie 后会失去操作权限。刷新前请自行保留未提交的文字。</p>
+<button class="primary" type="submit">提交自拟线索</button>
+<button type="button" id="leadForget" hidden>清除重试标记</button>
+</form>
+<div class="row"><h2>线索进度</h2><button id="leadRefresh">刷新线索</button></div>
+<select id="leadState" aria-label="按自拟线索进度筛选"><option value="">全部进度</option><option>待核对</option><option>需补证</option><option>已关联</option><option>待建题</option><option>暂不收录</option></select>
+<small id="leadTotal" role="status"></small><div id="leadRows"></div>
+<div id="leadPages" hidden><button id="leadPrev">上一页</button><button id="leadNext">下一页</button></div>
+</section>
+<dialog id="compare"><div class="row"><h2 id="comparisonTitle"></h2><button id="dismiss">关闭</button></div>
+<div class="frames"><figure><img id="old" alt="第十五轮模型"><figcaption>第十五轮</figcaption></figure><figure><img id="latest" alt="第十七轮模型"><figcaption>第十七轮</figcaption></figure></div>
+<p id="note"></p><small>同机位模型对照 · 推测生成 · 未核实具体位置。此处展示既有版本，不作为史料或本条投稿的采纳凭据。</small></dialog>
+<footer>本机共研试用　·　材料不自动改动模型或评分 <a id="staffLink" href="?view=staff">管理入口</a></footer>
+</main></body></html>

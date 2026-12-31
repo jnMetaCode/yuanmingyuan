@@ -1,0 +1,42 @@
+重返圆明园 · 第 39 版研究漫游
+素材来源与使用说明
+
+园景、石雕和临时陈设为研究模型，部分细节为推测生成。未核实具体位置的陈设不代表历史原位。图版、材质和光照效果不能代替实测。
+出处中标注的 CC0 只描述通用素材的原始来源记录。请分别核对图档、文字、模型及其他内容的使用范围。
+
+程序
+本次构建使用 three.js {{THREE_VERSION}}。漫游和陈设目录各附一份许可文本。
+省内存图 small-paving.jpg、small-sky.jpg、small-marble.jpg、small-finish.jpg 分别由同名标准图缩放生成。
+
+通用材质与署名（沿用第 35 版来源记录）
+three.js 许可证见 three-license.txt
+通用材质取自 Poly Haven，CC0，非圆明园原物采样
+earth.jpg  https://polyhaven.com/a/grass_path_2
+tiles.jpg  https://polyhaven.com/a/stone_tiles_02
+paving.jpg  旧版石材处理图，原料 https://polyhaven.com/a/white_marble
+sky.jpg  https://polyhaven.com/a/kloppenheim_03_puresky
+marble.jpg、finish.jpg  https://polyhaven.com/a/white_marble
+boulder.jpg  https://polyhaven.com/a/rock_boulder_dry
+https://polyhaven.com/license
+地图为研究图描读。模型坐标、地表高度及通行路径仅作研究示意。
+通用木材色纹、粗糙度、法线 · Rob Tuytel　https://polyhaven.com/a/fine_grained_wood
+通用织纹 · colormass、Rico Cilliers　https://polyhaven.com/a/rough_linen
+灰面细颗粒 · Charlotte Baglioni　https://polyhaven.com/a/plastered_wall_02
+仅取样本的表面特征，无法据此推断园中用材、色彩或保存状况。处理方法与文件摘要见源码 docs/33-材质.md。
+
+V35 · 通用表面参考，均为 Poly Haven CC0。未在圆明园取样。
+rock_face_03-Diffuse.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg
+rock_face_03-nor_gl.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg
+rock_face_03-Rough.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_rough_1k.jpg
+plastered_wall_02-nor_gl.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_nor_gl_1k.jpg
+rough_linen-nor_gl.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg
+fine_grained_wood-AO.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_ao_1k.jpg
+
+第 33 版通用表面参考的五份原料
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_col_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_rough_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_nor_gl_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_diff_1k.jpg
+
+第 33 和 35 版共 11 份原料，木材色纹另取一档。漫游程序含 12 组处理后的数据，未附这些原始文件。

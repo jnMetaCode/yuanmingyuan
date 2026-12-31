@@ -1,0 +1,11 @@
+{
+  "name": "ymy39-local-compat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@esbuild/darwin-arm64": "file:../darwin-arm64-0.28.1.tgz",
+    "esbuild": "file:../esbuild-0.28.1.tgz",
+    "three": "file:../three-0.164.1.tgz"
+  }
+}

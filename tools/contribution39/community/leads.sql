@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS leads (
+ id CHAR(32) CHARACTER SET ascii PRIMARY KEY,
+ author BINARY(32) NOT NULL,
+ topic VARCHAR(80) NOT NULL,
+ place VARCHAR(60) NOT NULL,
+ body VARCHAR(1500) NOT NULL,
+ source VARCHAR(240) NOT NULL,
+ created BIGINT NOT NULL,
+ FOREIGN KEY (author) REFERENCES visitors(sid),
+ INDEX(author,created), INDEX(created)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS lead_steps (
+ id CHAR(32) CHARACTER SET ascii NOT NULL,
+ revision INT UNSIGNED NOT NULL,
+ actor BINARY(32) NOT NULL,
+ status VARCHAR(12) NOT NULL,
+ remark VARCHAR(700) NOT NULL,
+ related VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin,
+ occurred BIGINT NOT NULL,
+ PRIMARY KEY(id,revision),
+ FOREIGN KEY (id) REFERENCES leads(id) ON DELETE CASCADE,
+ FOREIGN KEY (actor) REFERENCES visitors(sid),
+ FOREIGN KEY (related) REFERENCES tasks(code)
+) ENGINE=InnoDB;

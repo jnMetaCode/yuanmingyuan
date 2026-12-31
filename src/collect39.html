@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>重返圆明园 · 共研整理台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183e34;background:#f3f1e8;font:16px/1.6 system-ui,sans-serif}
+header{background:#153e36;color:#fdf8e9;border-bottom:3px solid #c4a565}
+main,header div{max-width:960px;margin:auto;padding:22px clamp(15px,4vw,40px)}
+h1,strong,em{font-family:STSong,"Songti SC",serif}h1{font-size:29px;margin:4px 0}header b{color:#edcd93;font-size:14px;letter-spacing:.1em}
+p{margin:6px 0;overflow-wrap:anywhere}header p{color:#ede7d5;font-size:14px}
+.row,.title{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #c3cbbe;border-radius:9px;background:#fffef9;padding:8px 13px;min-width:0;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:#315e50}
+#notesBtn{background:#185243;color:white;border-color:#185243}.subtle{margin-left:auto;color:#8b432c;border-color:transparent;background:none}
+.facts{margin:18px 0;display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid #d7d7c8}
+.facts div{padding:14px 8px 14px 0;font-size:14px}.facts em{font-size:30px;font-weight:bold;font-style:normal;display:block;line-height:1.2}
+#msg{display:block;margin-top:12px;color:#72472b}#filter input{flex:1 1 230px}
+article,.empty{margin:16px 0;border:1px solid #dedecd;background:#fffef9;padding:20px;border-radius:14px}
+.title b{font:600 14px system-ui;background:#f3e6cf;color:#853c28;border-radius:5px;padding:5px 8px}
+.title strong{font-size:20px;overflow-wrap:anywhere}.body{white-space:pre-wrap;margin:13px 0}
+.source{color:#615638;font-size:14px;border-bottom:1px solid #e6e2d5;padding-bottom:14px;margin-bottom:12px}
+textarea{display:block;margin-top:10px;width:100%;resize:vertical;background:#f8f8f1}
+footer{display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,1fr)}.facts div{padding:9px 0}.row{gap:6px}button{padding:8px 10px}article{padding:14px}.title strong{font-size:18px}}
+.title .proposal{background:#f2e3cc;color:#81411e}.title strong{min-width:0;max-width:100%}
+.related{background:#f0f3eb;margin-top:14px;padding:12px;border-radius:10px;font-size:14px}.related p{margin:0 0 8px}.related select{flex:2 1 220px;width:100%}.related input{flex:1 1 170px}.related button{background:#1c5145;color:white}
+dialog{width:min(510px,94vw);padding:22px;border:0;border-radius:16px;color:inherit;background:#fffdf7}dialog::backdrop{background:#112f2bcc}
+dialog h2{margin:0;font-size:23px}dialog label{display:block;margin:12px 0}dialog p,.mailbox p{font-size:14px;white-space:pre-wrap}
+#mailPreview,.mailbox section{border-left:3px solid #a48249;padding:10px 14px;background:#f7f2e6;margin:10px 0}
+#mailPreview{white-space:pre-wrap;overflow-wrap:anywhere}#mailError{color:#983722}
+.mailbox{border-top:1px solid #dedecf;padding-top:12px;margin-top:15px}
+.mailbox summary{cursor:pointer;font-weight:600}.mailbox small{color:#85511e}.mailbox button{margin:6px 6px 0 0;font-size:14px}
+#mailCreate,#mailConfirm{background:#195345;color:white}
+#review,.compare{background:#fbefd9;border-radius:10px;padding:12px 14px;color:#613c1e;font-size:15px}
+#review{margin-bottom:12px}#review button{margin:4px 8px 4px 0;background:#704425;color:white}
+.compare{margin-top:15px}.compare summary{font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.compare select{margin:6px 0}.compare section{padding:10px 0;border-top:1px solid #d9c3a0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:6px}
+.pair div{min-width:0;border-radius:6px;background:#fffdf7;padding:10px;color:#193d35}
+.pair small{color:#775333}.pair p{margin-bottom:0;white-space:pre-wrap;unicode-bidi:plaintext}
+</style></head>
+<body><header><div><b>重返圆明园　 /　仅供本机整理</b><h1>共研整理台</h1>
+<p>按任务归集文字，标记下一步要核对的内容。整理进度不代表审核或采纳。关闭前请下载备份，再选文件核对。</p></div></header>
+<main id="workspace"><div class="row">
+<button id="notesBtn">导入反馈 TXT</button><input hidden type="file" multiple accept=".txt" id="notes">
+<button id="selectedBtn">导入交接单</button><input type="file" hidden accept=".json" id="selected">
+<button id="outgoingBtn">核对来信</button><input type="file" hidden accept=".json" id="outgoing">
+<button id="answerBtn">导入补证</button><input type="file" hidden accept=".json" id="answer">
+<button id="save">备份全部</button><button id="checkBtn">核对备份</button><input type="file" hidden accept=".json" id="check">
+<button id="snapshotBtn">恢复备份</button><input type="file" hidden accept=".json" id="snapshot">
+<button id="undo" hidden>撤销上次移除</button><button id="clear" class="subtle">清空清单</button></div>
+<p id="protection" role="status"></p><output role="status" id="msg">内容只在本页处理。请勿收集私人联系方式、位置或未经授权的材料。</output>
+<div class="facts"><div><em id="count">0</em>反馈条数</div><div><em id="groups">0</em>目录任务数</div><div><em id="newCount">0</em>自拟线索数</div><div><em id="needs">0</em>未附出处</div><div><em id="left">0</em>尚未整理完</div></div>
+<div id="review" hidden><button id="showVariants">查看同号不同稿</button><span id="reviewCount"></span></div>
+<div id="filter" class="row"><input id="query" type="search" placeholder="搜索任务、原文、回信编号或备注" aria-label="搜索反馈">
+<select id="kind" aria-label="按题目类型筛选"><option value="">全部题目</option><option value="new">仅自拟线索</option><option value="variants">同号不同稿</option><option value="unlinked">未关联的自拟线索</option><option value="linked">已关联的自拟线索</option><option value="waiting" id="waitingOption">等待补证的来信</option><option value="listed">仅目录任务</option></select>
+<select id="scope" aria-label="筛选进度"><option value="">全部进度</option></select></div>
+<div id="cards"></div><footer><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer></main>
+<dialog id="mailDialog" aria-labelledby="mailTitle">
+<h2 id="mailTitle">写给参与者</h2>
+<p>只导出本次写下的内容、信件类型和随机编号。请写明需要核实的对象，勿填个人信息或内部备注。</p>
+<label>信件类型　<select id="mailKind"><option>请补证</option><option>进度说明</option></select></label>
+<label>给对方的说明<textarea id="mailBody" rows="5" maxlength="400" placeholder="例：关于小桥旧称，能否补充图册名称和页码？"></textarea></label>
+<p id="mailPreview" hidden></p>
+<p id="mailError" role="status"></p>
+<div class="row"><button id="mailCreate">预览来信</button><button hidden id="mailConfirm">确认并下载来信</button><button hidden id="mailChange">继续修改</button><button id="mailCancel">取消</button></div>
+</dialog>
+<script>/*ENTRY*/</script></body></html>
