@@ -1,6 +1,15 @@
 .gitignore
+README.en.md
 README.md
 build25.mjs
+docs/development.md
+docs/gallery/dashuifa.jpg
+docs/gallery/garden-map.jpg
+docs/gallery/haiyantang.jpg
+docs/gallery/pengdao-yaotai.jpg
+docs/gallery/shangxia-tianguang.jpg
+docs/gallery/water-clock.jpg
+docs/gallery/zhengda-guangming.jpg
 inputs.json
 online28.mjs
 package.json

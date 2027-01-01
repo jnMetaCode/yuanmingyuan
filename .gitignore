@@ -1,4 +1,4 @@
-# Source-only checkout. Reserve private inputs and generated assets.
+# Source and reviewed documentation only. Reserve private inputs and generated assets.
 *
 !/src/
 !/tools/
@@ -213,3 +213,14 @@
 !/tools/play39.cjs
 !/tools/rehearsal39.py
 !/tools/sitecheck39.mjs
+!/docs/
+!/docs/gallery/
+!/README.en.md
+!/docs/development.md
+!/docs/gallery/dashuifa.jpg
+!/docs/gallery/garden-map.jpg
+!/docs/gallery/haiyantang.jpg
+!/docs/gallery/pengdao-yaotai.jpg
+!/docs/gallery/shangxia-tianguang.jpg
+!/docs/gallery/water-clock.jpg
+!/docs/gallery/zhengda-guangming.jpg
